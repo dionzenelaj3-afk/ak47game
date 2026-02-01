@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>AK47 Shooting Game</title>
+
+<style>
+body {
+    background:black;
+    color:white;
+    font-family:Arial;
+    text-align:center;
+    cursor:crosshair;
+}
+
+#gameArea {
+    width:100%;
+    height:80vh;
+    border:3px solid red;
+    position:relative;
+    overflow:hidden;
+}
+
+.target {
+    width:60px;
+    height:60px;
+    background:radial-gradient(circle, yellow, red);
+    border-radius:50%;
+    position:absolute;
+    box-shadow:0 0 15px red;
+}
+
+#gun {
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    font-size:80px;
+    transform:rotate(-20deg);
+}
+
+#score {
+    font-size:25px;
+    margin:10px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🔫 AK47 Target Shooting Game</h1>
+<div id="score">Score: 0 | Ammo: ∞</div>
+
+<div id="gameArea"></div>
+<div id="gun">🔫</div>
+
+<audio id="shootSound" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_78b9b0c1bb.mp3"></audio>
+
+<script>
+let score = 0;
+let gameArea = document.getElementById("gameArea");
+
+// Disable right click menu
+document.addEventListener("contextmenu", e => e.preventDefault());
+
+// CREATE TARGET
+function createTarget() {
+    let target = document.createElement("div");
+    target.className = "target";
+
+    let x = Math.random() * (gameArea.offsetWidth - 60);
+    let y = Math.random() * (gameArea.offsetHeight - 60);
+
+    target.style.left = x + "px";
+    target.style.top = y + "px";
+
+    // Shoot target with right click
+    target.addEventListener("mousedown", function(e) {
+        if(e.button === 2) {
+            score++;
+            document.getElementById("score").innerText = "Score: " + score + " | Ammo: ∞";
+            document.getElementById("shootSound").play();
+            target.remove();
+        }
+    });
+
+    gameArea.appendChild(target);
+
+    // Remove target after 3 sec
+    setTimeout(() => {
+        target.remove();
+    }, 3000);
+}
+
+// New target every 3 seconds
+setInterval(createTarget, 3000);
+</script>
+
+</body>
+</html>
